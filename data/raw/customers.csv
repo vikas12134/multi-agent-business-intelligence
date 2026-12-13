@@ -1,0 +1,101 @@
+customer_id,customer_name,gender,city,signup_date
+CUST-001,Liam Mitchell,Male,Austin,2024-05-16
+CUST-002,Nora Miller,Female,Phoenix,2023-06-28
+CUST-003,Noah Johnson,Male,Philadelphia,2024-03-23
+CUST-004,Victoria Johnson,Female,Phoenix,2024-02-12
+CUST-005,Samuel Wright,Male,Seattle,2024-03-27
+CUST-006,Harper Smith,Female,Detroit,2025-05-15
+CUST-007,Isabella Wilson,Female,Miami,2023-07-29
+CUST-008,Olivia Thompson,Female,Dallas,2024-06-25
+CUST-009,Caleb Robinson,Male,Phoenix,2023-09-13
+CUST-010,Rowan Garcia,Non-Binary,Phoenix,2024-08-23
+CUST-011,Sebastian White,Male,Columbus,2023-05-23
+CUST-012,Amelia Roberts,Female,Atlanta,2023-06-13
+CUST-013,Isaac Miller,Male,Charlotte,2024-07-23
+CUST-014,Zoe White,Female,Detroit,2025-01-28
+CUST-015,Aria Moore,Female,Philadelphia,2023-12-17
+CUST-016,Lucas Hernandez,Male,San Francisco,2025-02-16
+CUST-017,Elena Green,Female,Phoenix,2024-03-25
+CUST-018,Leo Roberts,Male,Boston,2024-04-14
+CUST-019,Ryan Lee,Male,Charlotte,2024-07-02
+CUST-020,Elena Torres,Female,Miami,2024-03-11
+CUST-021,Alexander Adams,Male,San Francisco,2023-10-20
+CUST-022,Amelia Mitchell,Female,Phoenix,2024-06-22
+CUST-023,Mason Nguyen,Male,Charlotte,2025-01-11
+CUST-024,Isabella Allen,Female,Los Angeles,2023-07-06
+CUST-025,Isaac Davis,Male,Chicago,2023-11-24
+CUST-026,Mason Hill,Male,Philadelphia,2025-02-27
+CUST-027,Avery King,Female,Austin,2023-01-24
+CUST-028,Elijah Baker,Male,Phoenix,2024-06-30
+CUST-029,Jack Davis,Male,Atlanta,2025-06-09
+CUST-030,Ava Campbell,Female,Austin,2025-10-22
+CUST-031,Jacob Miller,Male,Atlanta,2025-11-05
+CUST-032,James White,Male,Detroit,2023-01-02
+CUST-033,Daniel Johnson,Male,Washington,2025-01-13
+CUST-034,Leo Martin,Male,Minneapolis,2023-04-29
+CUST-035,Chloe Garcia,Female,Philadelphia,2025-09-22
+CUST-036,Nathan Wright,Male,Chicago,2023-09-20
+CUST-037,Michael Hernandez,Male,Austin,2025-05-16
+CUST-038,Skyler Carter,Non-Binary,Columbus,2024-09-30
+CUST-039,Aria Adams,Female,Dallas,2025-06-16
+CUST-040,Ethan Davis,Male,Minneapolis,2024-04-05
+CUST-041,Ava Nguyen,Female,Phoenix,2024-04-16
+CUST-042,Liam Jones,Male,Boston,2024-04-13
+CUST-043,Emma Perez,Female,Philadelphia,2024-05-02
+CUST-044,Ella Wilson,Female,Phoenix,2023-09-28
+CUST-045,Gabriel Torres,Male,Los Angeles,2024-05-12
+CUST-046,Ryan Clark,Male,Columbus,2023-07-13
+CUST-047,Sofia Thompson,Female,Seattle,2025-04-21
+CUST-048,Nora Brown,Female,Washington,2023-05-05
+CUST-049,Abigail Miller,Female,Minneapolis,2024-01-28
+CUST-050,Avery Rodriguez,Female,Seattle,2024-01-11
+CUST-051,Amelia Jones,Female,San Francisco,2023-07-20
+CUST-052,Grace Smith,Female,Philadelphia,2024-04-29
+CUST-053,Ella Walker,Female,Columbus,2025-04-01
+CUST-054,William Harris,Male,New York,2025-03-10
+CUST-055,Layla Robinson,Female,Atlanta,2025-05-16
+CUST-056,Caleb Scott,Male,Los Angeles,2023-11-14
+CUST-057,Charlotte Brown,Female,Phoenix,2023-05-05
+CUST-058,Noah Brown,Male,Los Angeles,2025-10-26
+CUST-059,Jacob Hernandez,Male,Boston,2025-11-06
+CUST-060,Mia Jones,Female,Philadelphia,2024-04-26
+CUST-061,Naomi Torres,Female,Minneapolis,2023-03-23
+CUST-062,Mason Nelson,Male,Denver,2024-10-09
+CUST-063,Benjamin Nelson,Male,Miami,2024-05-03
+CUST-064,Isabella Nelson,Female,Atlanta,2025-07-25
+CUST-065,Hannah Jones,Female,New York,2025-07-27
+CUST-066,Logan Miller,Male,Philadelphia,2024-03-12
+CUST-067,James Thompson,Male,Philadelphia,2024-05-15
+CUST-068,Mia Lewis,Female,Phoenix,2024-09-11
+CUST-069,Ryan Adams,Male,Denver,2023-01-17
+CUST-070,Michael Martin,Male,Washington,2023-10-03
+CUST-071,Naomi Miller,Female,Phoenix,2023-11-15
+CUST-072,Victoria Wilson,Female,Miami,2024-02-21
+CUST-073,Isaac Taylor,Male,Denver,2025-09-27
+CUST-074,Elena Brown,Female,Philadelphia,2025-05-17
+CUST-075,Noah Smith,Male,Miami,2023-09-25
+CUST-076,Henry Hernandez,Male,San Francisco,2025-05-25
+CUST-077,Elijah Jones,Male,Chicago,2023-03-15
+CUST-078,Logan Scott,Male,Chicago,2025-05-30
+CUST-079,Evelyn White,Female,Boston,2025-01-02
+CUST-080,Amelia Nelson,Female,Washington,2024-12-25
+CUST-081,Gabriel Clark,Male,Chicago,2024-04-29
+CUST-082,Ryan Lopez,Male,Seattle,2023-02-20
+CUST-083,Elena Perez,Female,Seattle,2024-05-23
+CUST-084,Layla Hall,Female,Washington,2025-02-22
+CUST-085,Isaac Walker,Male,Minneapolis,2024-02-13
+CUST-086,Ethan Thompson,Male,Atlanta,2024-04-11
+CUST-087,Aria Gonzalez,Female,Charlotte,2024-11-03
+CUST-088,Sophia Roberts,Female,Austin,2024-12-20
+CUST-089,Alexander Baker,Male,Phoenix,2024-11-09
+CUST-090,Elijah Taylor,Male,Detroit,2024-06-27
+CUST-091,Victoria Ramirez,Female,Dallas,2024-10-04
+CUST-092,Scarlett Davis,Female,Charlotte,2024-01-25
+CUST-093,Lily Ramirez,Female,New York,2024-02-08
+CUST-094,Sophia Nelson,Female,Miami,2024-10-04
+CUST-095,Elijah Campbell,Male,Atlanta,2025-11-04
+CUST-096,Sofia Lee,Female,Charlotte,2024-08-28
+CUST-097,Benjamin Clark,Male,Charlotte,2023-12-23
+CUST-098,Theodore Sanchez,Male,Phoenix,2023-01-01
+CUST-099,Charlotte Ramirez,Female,Miami,2025-08-10
+CUST-100,Aria Wilson,Female,Denver,2025-08-27

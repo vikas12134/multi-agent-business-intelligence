@@ -1,0 +1,31 @@
+product_id,product_name,category,unit_price
+PROD-001,ProBook 15 Laptop,Electronics,1199.99
+PROD-002,UltraView 27 4K Monitor,Electronics,449.99
+PROD-003,AirSound Noise-Canceling Headphones,Electronics,249.50
+PROD-004,ThunderDock USB-C Hub,Electronics,129.00
+PROD-005,Precision Wireless Mouse,Electronics,59.99
+PROD-006,MechKey Mechanical Keyboard,Electronics,139.99
+PROD-007,StreamCam 1080p Webcam,Electronics,89.99
+PROD-008,ErgoChair Pro Mesh,Furniture,389.00
+PROD-009,StandUp Electric Desk,Furniture,549.00
+PROD-010,Studio Bookshelf 5-Tier,Furniture,199.50
+PROD-011,Compact Filing Cabinet,Furniture,164.99
+PROD-012,LED Architect Desk Lamp,Furniture,54.00
+PROD-013,CloudSuite Annual License,Software,299.00
+PROD-014,DataGuard Backup Pro,Software,149.00
+PROD-015,ProjectFlow Team Plan,Software,180.00
+PROD-016,SecureVPN Business Seat,Software,96.00
+PROD-017,BI Connector Add-on,Software,240.00
+PROD-018,Premium Copy Paper Box,Office Supplies,42.50
+PROD-019,Gel Ink Pen Pack (24),Office Supplies,18.99
+PROD-020,Hardcover Executive Notebook,Office Supplies,24.50
+PROD-021,Magnetic Dry-Erase Board,Office Supplies,74.99
+PROD-022,Desk Organizer Tray Set,Office Supplies,32.00
+PROD-023,Thermal Label Printer,Office Supplies,159.00
+PROD-024,Braided USB-C Cable 2-Pack,Accessories,22.99
+PROD-025,Aluminum Laptop Stand,Accessories,49.99
+PROD-026,Travel Tech Sleeve 15-inch,Accessories,39.50
+PROD-027,Surge Protector Power Strip,Accessories,29.99
+PROD-028,Wireless Charging Pad,Accessories,34.99
+PROD-029,Blue-Light Screen Filter,Accessories,44.00
+PROD-030,Ergonomic Wrist Rest Set,Accessories,27.50

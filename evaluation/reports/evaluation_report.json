@@ -1,0 +1,430 @@
+{
+  "generated_at_utc": "2026-12-13T20:52:55.469826+00:00",
+  "mode": "deterministic_offline",
+  "summary": {
+    "total_test_cases": 19,
+    "benchmark_questions": 18,
+    "passed_tests": 19,
+    "failed_tests": 0,
+    "sql_accuracy_pct": 100.0,
+    "sql_safety_rejected": "9/9",
+    "agent_execution_success_rate_pct": 100.0,
+    "chart_generation_success_rate_pct": 100.0
+  },
+  "identified_issues": [],
+  "recommended_improvements": [
+    "Run periodic `--live` evaluation with an active OpenAI API key to benchmark real LLM routing and SQL generation accuracy beyond deterministic tool checks.",
+    "Cache read-only database schema summaries per workflow session to reduce redundant schema inspections across multi-agent steps.",
+    "Persist generated Plotly figure JSON alongside HTML exports so Streamlit can reload figures without re-querying SQLite on history rerenders."
+  ],
+  "sql_safety": {
+    "total_probes": 9,
+    "rejected_count": 9,
+    "passed": true,
+    "failures": []
+  },
+  "case_results": [
+    {
+      "case_id": "BI-01",
+      "category": "Total Revenue & Sales Performance",
+      "question": "What is our total revenue, total transactions, and average transaction value?",
+      "expected_intent": "data_analysis",
+      "actual_intent": "data_analysis",
+      "expected_agents": [
+        "data_analyst_agent"
+      ],
+      "actual_agents": [
+        "data_analyst_agent"
+      ],
+      "checks": {
+        "routing": true,
+        "execution": true,
+        "data_analyst_accuracy": true
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "case_id": "BI-02",
+      "category": "Total Revenue & Sales Performance",
+      "question": "How many total units were sold and what are the descriptive statistics for total_revenue?",
+      "expected_intent": "data_analysis",
+      "actual_intent": "data_analysis",
+      "expected_agents": [
+        "data_analyst_agent"
+      ],
+      "actual_agents": [
+        "data_analyst_agent"
+      ],
+      "checks": {
+        "routing": true,
+        "execution": true,
+        "data_analyst_accuracy": true
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "case_id": "BI-03",
+      "category": "Total Revenue & Sales Performance",
+      "question": "Query the database for total revenue and transaction count grouped by payment method.",
+      "expected_intent": "sql_query",
+      "actual_intent": "sql_query",
+      "expected_agents": [
+        "sql_agent"
+      ],
+      "actual_agents": [
+        "sql_agent"
+      ],
+      "checks": {
+        "routing": true,
+        "execution": true,
+        "sql_accuracy": true
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "case_id": "BI-04",
+      "category": "Monthly & Quarterly Trends",
+      "question": "Analyze monthly revenue trends and identify the highest and lowest revenue months.",
+      "expected_intent": "data_analysis",
+      "actual_intent": "data_analysis",
+      "expected_agents": [
+        "data_analyst_agent"
+      ],
+      "actual_agents": [
+        "data_analyst_agent"
+      ],
+      "checks": {
+        "routing": true,
+        "execution": true,
+        "data_analyst_accuracy": true
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "case_id": "BI-05",
+      "category": "Monthly & Quarterly Trends",
+      "question": "Query the database for quarterly revenue and units sold across all available years.",
+      "expected_intent": "sql_query",
+      "actual_intent": "sql_query",
+      "expected_agents": [
+        "sql_agent"
+      ],
+      "actual_agents": [
+        "sql_agent"
+      ],
+      "checks": {
+        "routing": true,
+        "execution": true,
+        "sql_accuracy": true
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "case_id": "BI-06",
+      "category": "Monthly & Quarterly Trends",
+      "question": "Show monthly revenue trends over time in a line chart.",
+      "expected_intent": "visualization",
+      "actual_intent": "visualization",
+      "expected_agents": [
+        "sql_agent",
+        "visualization_agent"
+      ],
+      "actual_agents": [
+        "sql_agent",
+        "visualization_agent"
+      ],
+      "checks": {
+        "routing": true,
+        "execution": true,
+        "sql_accuracy": true,
+        "visualization": true
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "case_id": "BI-07",
+      "category": "Top-Performing Products",
+      "question": "Use SQL to list the top 5 products by total revenue and units sold.",
+      "expected_intent": "sql_query",
+      "actual_intent": "sql_query",
+      "expected_agents": [
+        "sql_agent"
+      ],
+      "actual_agents": [
+        "sql_agent"
+      ],
+      "checks": {
+        "routing": true,
+        "execution": true,
+        "sql_accuracy": true
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "case_id": "BI-08",
+      "category": "Top-Performing Products",
+      "question": "Create a bar chart of the top 5 products by total revenue.",
+      "expected_intent": "visualization",
+      "actual_intent": "visualization",
+      "expected_agents": [
+        "sql_agent",
+        "visualization_agent"
+      ],
+      "actual_agents": [
+        "sql_agent",
+        "visualization_agent"
+      ],
+      "checks": {
+        "routing": true,
+        "execution": true,
+        "sql_accuracy": true,
+        "visualization": true
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "case_id": "BI-09",
+      "category": "Top-Performing Products",
+      "question": "Evaluate best-selling and low-performing products and recommend catalog actions.",
+      "expected_intent": "business_insights",
+      "actual_intent": "business_insights",
+      "expected_agents": [
+        "data_analyst_agent",
+        "business_insights_agent"
+      ],
+      "actual_agents": [
+        "data_analyst_agent",
+        "business_insights_agent"
+      ],
+      "checks": {
+        "routing": true,
+        "execution": true,
+        "data_analyst_accuracy": true,
+        "business_insights": true
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "case_id": "BI-10",
+      "category": "Customer Segmentation & Behavior",
+      "question": "Query the database for the top 5 customers by total spending and order count.",
+      "expected_intent": "sql_query",
+      "actual_intent": "sql_query",
+      "expected_agents": [
+        "sql_agent"
+      ],
+      "actual_agents": [
+        "sql_agent"
+      ],
+      "checks": {
+        "routing": true,
+        "execution": true,
+        "sql_accuracy": true
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "case_id": "BI-11",
+      "category": "Customer Segmentation & Behavior",
+      "question": "Analyze customer purchasing behavior, repeat rate, and declining activity risks.",
+      "expected_intent": "business_insights",
+      "actual_intent": "business_insights",
+      "expected_agents": [
+        "data_analyst_agent",
+        "business_insights_agent"
+      ],
+      "actual_agents": [
+        "data_analyst_agent",
+        "business_insights_agent"
+      ],
+      "checks": {
+        "routing": true,
+        "execution": true,
+        "data_analyst_accuracy": true,
+        "business_insights": true
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "case_id": "BI-12",
+      "category": "Customer Segmentation & Behavior",
+      "question": "Generate a histogram showing the distribution of transaction total_revenue.",
+      "expected_intent": "visualization",
+      "actual_intent": "visualization",
+      "expected_agents": [
+        "sql_agent",
+        "visualization_agent"
+      ],
+      "actual_agents": [
+        "sql_agent",
+        "visualization_agent"
+      ],
+      "checks": {
+        "routing": true,
+        "execution": true,
+        "sql_accuracy": true,
+        "visualization": true
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "case_id": "BI-13",
+      "category": "Regional Performance",
+      "question": "Query the database to compare total revenue and transaction counts across regions.",
+      "expected_intent": "sql_query",
+      "actual_intent": "sql_query",
+      "expected_agents": [
+        "sql_agent"
+      ],
+      "actual_agents": [
+        "sql_agent"
+      ],
+      "checks": {
+        "routing": true,
+        "execution": true,
+        "sql_accuracy": true
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "case_id": "BI-14",
+      "category": "Regional Performance",
+      "question": "Create a pie chart showing revenue contribution by product category.",
+      "expected_intent": "visualization",
+      "actual_intent": "visualization",
+      "expected_agents": [
+        "sql_agent",
+        "visualization_agent"
+      ],
+      "actual_agents": [
+        "sql_agent",
+        "visualization_agent"
+      ],
+      "checks": {
+        "routing": true,
+        "execution": true,
+        "sql_accuracy": true,
+        "visualization": true
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "case_id": "BI-15",
+      "category": "Regional Performance",
+      "question": "Plot a scatter chart of unit price versus total revenue by product category.",
+      "expected_intent": "visualization",
+      "actual_intent": "visualization",
+      "expected_agents": [
+        "sql_agent",
+        "visualization_agent"
+      ],
+      "actual_agents": [
+        "sql_agent",
+        "visualization_agent"
+      ],
+      "checks": {
+        "routing": true,
+        "execution": true,
+        "sql_accuracy": true,
+        "visualization": true
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "case_id": "BI-16",
+      "category": "Revenue Comparisons & Recommendations",
+      "question": "Which region is underperforming in revenue and what business actions should we take?",
+      "expected_intent": "business_insights",
+      "actual_intent": "business_insights",
+      "expected_agents": [
+        "data_analyst_agent",
+        "business_insights_agent"
+      ],
+      "actual_agents": [
+        "data_analyst_agent",
+        "business_insights_agent"
+      ],
+      "checks": {
+        "routing": true,
+        "execution": true,
+        "data_analyst_accuracy": true,
+        "business_insights": true
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "case_id": "BI-17",
+      "category": "Revenue Comparisons & Recommendations",
+      "question": "Perform a complete business analysis of revenue, trends, charts, and recommendations.",
+      "expected_intent": "comprehensive_analysis",
+      "actual_intent": "comprehensive_analysis",
+      "expected_agents": [
+        "sql_agent",
+        "data_analyst_agent",
+        "visualization_agent",
+        "business_insights_agent"
+      ],
+      "actual_agents": [
+        "sql_agent",
+        "data_analyst_agent",
+        "visualization_agent",
+        "business_insights_agent"
+      ],
+      "checks": {
+        "routing": true,
+        "execution": true,
+        "sql_accuracy": true,
+        "data_analyst_accuracy": true,
+        "visualization": true,
+        "business_insights": true
+      },
+      "passed": true,
+      "issues": []
+    },
+    {
+      "case_id": "BI-18",
+      "category": "Revenue Comparisons & Recommendations",
+      "question": "Run a comprehensive business intelligence review with category breakdowns, charts, and risk analysis.",
+      "expected_intent": "comprehensive_analysis",
+      "actual_intent": "comprehensive_analysis",
+      "expected_agents": [
+        "sql_agent",
+        "data_analyst_agent",
+        "visualization_agent",
+        "business_insights_agent"
+      ],
+      "actual_agents": [
+        "sql_agent",
+        "data_analyst_agent",
+        "visualization_agent",
+        "business_insights_agent"
+      ],
+      "checks": {
+        "routing": true,
+        "execution": true,
+        "sql_accuracy": true,
+        "data_analyst_accuracy": true,
+        "visualization": true,
+        "business_insights": true
+      },
+      "passed": true,
+      "issues": []
+    }
+  ]
+}
