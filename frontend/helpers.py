@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+import threading
 from typing import Any, Callable, Mapping
 
 import pandas as pd
@@ -60,6 +61,8 @@ STREAMLIT_SECRET_KEYS: tuple[str, ...] = (
     "LLM_MAX_RETRIES",
 )
 
+_DEMO_DB_INIT_LOCK = threading.Lock()
+
 
 def ensure_output_directories(
     charts_dir: Path | str | None = None,
@@ -99,73 +102,74 @@ def ensure_demo_database_initialized(
     processed_dir: Path | str | None = None,
     db_path: Path | str | None = None,
 ) -> dict[str, Any]:
-    """Initialize demo processed CSVs and SQLite database if missing on first boot."""
+    """Idempotently initialize demo processed CSVs and SQLite DB once across threads."""
     target_raw = Path(raw_dir) if raw_dir is not None else DEFAULT_RAW_DATA_DIR
     target_processed = (
         Path(processed_dir) if processed_dir is not None else DEFAULT_PROCESSED_DATA_DIR
     )
     target_db = Path(db_path) if db_path is not None else DEFAULT_DB_PATH
 
-    current_status = get_database_status(target_db)
-    counts = current_status.get("row_counts") or {}
-    if (
-        current_status["available"]
-        and counts.get("customers", 0) > 0
-        and counts.get("products", 0) > 0
-        and counts.get("sales", 0) > 0
-    ):
-        return {
-            "initialized": True,
-            "created": False,
-            "row_counts": counts,
-            "error": None,
-        }
+    with _DEMO_DB_INIT_LOCK:
+        current_status = get_database_status(target_db)
+        counts = current_status.get("row_counts") or {}
+        if (
+            current_status["available"]
+            and counts.get("customers", 0) > 0
+            and counts.get("products", 0) > 0
+            and counts.get("sales", 0) > 0
+        ):
+            return {
+                "initialized": True,
+                "created": False,
+                "row_counts": counts,
+                "error": None,
+            }
 
-    try:
-        processed_files_exist = all(
-            (target_processed / filename).is_file()
-            for filename in PROCESSED_FILENAMES.values()
-        )
-        if not processed_files_exist:
-            customers_raw, products_raw, sales_raw = load_all_datasets(
-                raw_data_dir=target_raw, verbose=False
-            )
-            c_clean, p_clean, s_clean, _ = clean_all_datasets(
-                customers_raw, products_raw, sales_raw, verbose=False
-            )
-            c_final, p_final, s_final = engineer_features(
-                c_clean, p_clean, s_clean, verbose=False
-            )
-            save_processed_datasets(
-                c_final,
-                p_final,
-                s_final,
-                processed_dir=target_processed,
-                verbose=False,
-            )
-
-        engine = get_engine(target_db)
         try:
-            create_tables(engine)
-            loaded_counts = load_processed_data_to_db(
-                engine, processed_dir=target_processed, verbose=False
+            processed_files_exist = all(
+                (target_processed / filename).is_file()
+                for filename in PROCESSED_FILENAMES.values()
             )
-        finally:
-            engine.dispose()
+            if not processed_files_exist:
+                customers_raw, products_raw, sales_raw = load_all_datasets(
+                    raw_data_dir=target_raw, verbose=False
+                )
+                c_clean, p_clean, s_clean, _ = clean_all_datasets(
+                    customers_raw, products_raw, sales_raw, verbose=False
+                )
+                c_final, p_final, s_final = engineer_features(
+                    c_clean, p_clean, s_clean, verbose=False
+                )
+                save_processed_datasets(
+                    c_final,
+                    p_final,
+                    s_final,
+                    processed_dir=target_processed,
+                    verbose=False,
+                )
 
-        return {
-            "initialized": True,
-            "created": True,
-            "row_counts": loaded_counts,
-            "error": None,
-        }
-    except (FileNotFoundError, ValueError, RuntimeError, OSError) as exc:
-        return {
-            "initialized": False,
-            "created": False,
-            "row_counts": {},
-            "error": str(exc),
-        }
+            engine = get_engine(target_db)
+            try:
+                create_tables(engine)
+                loaded_counts = load_processed_data_to_db(
+                    engine, processed_dir=target_processed, verbose=False
+                )
+            finally:
+                engine.dispose()
+
+            return {
+                "initialized": True,
+                "created": True,
+                "row_counts": loaded_counts,
+                "error": None,
+            }
+        except (FileNotFoundError, ValueError, RuntimeError, OSError) as exc:
+            return {
+                "initialized": False,
+                "created": False,
+                "row_counts": {},
+                "error": str(exc),
+            }
 
 
 def check_llm_configuration_status(

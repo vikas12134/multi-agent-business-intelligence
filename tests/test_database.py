@@ -1,6 +1,7 @@
 """Unit and integration tests for SQLite database integration."""
 
 from pathlib import Path
+import threading
 
 import pandas as pd
 import pytest
@@ -120,3 +121,48 @@ def test_read_only_select_queries_and_rejections(populated_db) -> None:
     ):
         with pytest.raises(ValueError):
             execute_read_only_query(populated_db, unsafe_sql)
+
+
+def test_create_tables_idempotent_twice_and_concurrent(tmp_path: Path) -> None:
+    """Confirm initializing DB twice and concurrently raises no errors and preserves rows."""
+    db_path = tmp_path / "idempotent_bi.db"
+    engine = get_engine(db_path)
+    try:
+        create_tables(engine)
+        load_processed_data_to_db(engine, verbose=False)
+
+        # Call create_tables a second and third time on an already-populated DB.
+        create_tables(engine)
+        create_tables(engine)
+
+        assert list_tables(engine) == ["customers", "products", "sales"]
+        assert get_table_row_counts(engine) == {
+            "customers": 100,
+            "products": 30,
+            "sales": 1000,
+        }
+    finally:
+        engine.dispose()
+
+    # Concurrent table creation across multiple threads on a fresh SQLite DB.
+    concurrent_db = tmp_path / "concurrent_bi.db"
+    concurrent_engine = get_engine(concurrent_db)
+    errors: list[Exception] = []
+
+    def _worker() -> None:
+        try:
+            create_tables(concurrent_engine)
+        except Exception as exc:
+            errors.append(exc)
+
+    try:
+        threads = [threading.Thread(target=_worker) for _ in range(6)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+
+        assert errors == []
+        assert list_tables(concurrent_engine) == ["customers", "products", "sales"]
+    finally:
+        concurrent_engine.dispose()

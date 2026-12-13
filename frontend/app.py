@@ -51,6 +51,8 @@ def _init_session_state() -> None:
         st.session_state["dataset_mode"] = "demo"
     if "pending_sample_question" not in st.session_state:
         st.session_state["pending_sample_question"] = None
+    if "demo_db_initialized" not in st.session_state:
+        st.session_state["demo_db_initialized"] = False
 
 
 def _render_sidebar() -> None:
@@ -298,9 +300,13 @@ def main() -> None:
         pass
     _init_session_state()
 
-    if st.session_state["dataset_mode"] == "demo":
+    if st.session_state["dataset_mode"] == "demo" and (
+        not st.session_state["demo_db_initialized"] or not DEFAULT_DB_PATH.exists()
+    ):
         init_status = ensure_demo_database_initialized()
-        if not init_status["initialized"] and init_status.get("error"):
+        if init_status["initialized"]:
+            st.session_state["demo_db_initialized"] = True
+        elif init_status.get("error"):
             st.warning(f"Demo database initialization notice: {init_status['error']}")
 
     st.title("Multi-Agent Business Intelligence System")

@@ -4,6 +4,7 @@ from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
 import re
+import threading
 from typing import Any, Iterator, Mapping, Sequence
 
 import pandas as pd
@@ -165,6 +166,8 @@ TABLE_MODELS: dict[str, type[Base]] = {
     "sales": Sale,
 }
 
+_DB_SCHEMA_LOCK = threading.Lock()
+
 
 def _enable_sqlite_foreign_keys(dbapi_connection: Any, _connection_record: Any) -> None:
     """Ensure SQLite enforces foreign key constraints on every connection."""
@@ -183,7 +186,11 @@ def get_engine(db_path: Path | str | None = None) -> Engine:
 
     try:
         target_path.parent.mkdir(parents=True, exist_ok=True)
-        engine = create_engine(f"sqlite:///{target_path.resolve()}", future=True)
+        engine = create_engine(
+            f"sqlite:///{target_path.resolve()}",
+            connect_args={"timeout": 30, "check_same_thread": False},
+            future=True,
+        )
         event.listen(engine, "connect", _enable_sqlite_foreign_keys)
         with engine.connect() as conn:
             conn.execute(text("SELECT 1"))
@@ -215,11 +222,25 @@ def get_session(engine: Engine) -> Iterator[Session]:
 
 
 def create_tables(engine: Engine) -> None:
-    """Create all relational BI tables if they do not already exist."""
-    try:
-        Base.metadata.create_all(bind=engine)
-    except SQLAlchemyError as exc:
-        raise RuntimeError(f"Failed to create database tables: {exc}") from exc
+    """Idempotently create all relational BI tables without altering existing data."""
+    with _DB_SCHEMA_LOCK:
+        try:
+            Base.metadata.create_all(bind=engine, checkfirst=True)
+        except SQLAlchemyError as exc:
+            if "already exists" not in str(exc).lower():
+                raise RuntimeError(f"Failed to create database tables: {exc}") from exc
+
+            # Handle cross-process creation races safely per table without dropping data.
+            try:
+                existing = set(inspect(engine).get_table_names())
+                for table in Base.metadata.sorted_tables:
+                    if table.name not in existing:
+                        table.create(bind=engine, checkfirst=True)
+            except SQLAlchemyError as retry_exc:
+                if "already exists" not in str(retry_exc).lower():
+                    raise RuntimeError(
+                        f"Failed to create database tables: {retry_exc}"
+                    ) from retry_exc
 
 
 def _prepare_customers_records(df: pd.DataFrame) -> list[dict[str, Any]]:

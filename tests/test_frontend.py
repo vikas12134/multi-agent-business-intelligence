@@ -3,6 +3,7 @@
 import io
 import json
 from pathlib import Path
+import threading
 from types import SimpleNamespace
 
 import pandas as pd
@@ -199,6 +200,12 @@ def test_streamlit_app_renders_without_calling_llm() -> None:
     assert len(at.title) == 1
     assert "Multi-Agent Business Intelligence System" in at.title[0].value
     assert at.session_state["chat_history"] == []
+    assert at.session_state["demo_db_initialized"] is True
+
+    # Simulate a Streamlit UI rerun and confirm no warnings or exceptions appear.
+    at.run()
+    assert not at.exception
+    assert not at.warning
 
 
 def test_deployment_startup_helpers_and_secrets_sync(
@@ -248,3 +255,33 @@ def test_deployment_startup_helpers_and_secrets_sync(
     )
     assert second_init["initialized"] is True
     assert second_init["created"] is False
+
+    # Concurrent cold-start initializations must not hit "table customers already exists".
+    concurrent_processed = tmp_path / "concurrent_processed"
+    concurrent_db = tmp_path / "concurrent_db" / "business_intelligence.db"
+    results: list[dict] = []
+    lock = threading.Lock()
+
+    def _init_worker() -> None:
+        res = ensure_demo_database_initialized(
+            processed_dir=concurrent_processed, db_path=concurrent_db
+        )
+        with lock:
+            results.append(res)
+
+    threads = [threading.Thread(target=_init_worker) for _ in range(4)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+
+    assert len(results) == 4
+    assert all(r["initialized"] and r["error"] is None for r in results)
+
+    # Confirm business queries run cleanly on the initialized demo DB.
+    df, query_err = fetch_sql_preview_dataframe(
+        "SELECT region, ROUND(SUM(total_revenue), 2) AS revenue FROM sales GROUP BY region",
+        db_path=concurrent_db,
+    )
+    assert query_err is None
+    assert df is not None and len(df) == 4
